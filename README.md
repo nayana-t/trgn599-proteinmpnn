@@ -146,7 +146,6 @@ No model code was reimplemented and no training was performed.
 | length window 46–297 residues | the paper applies a 300-residue cap for its Fig. 2C analysis and states no minimum | see length analysis below |
 | residues with incomplete backbone atoms dropped (342 of 5,059, 6.8%) | the PDB writer requires all of N, CA, C, O | authors mask rather than delete |
 | `v_48_020` weights (0.20 Å training noise) | repo default | **likely the main source of the gap** — see below |
-| T = 0.1, 8 designs per backbone | Fig. S2 analysis states T = 0.1; Fig. S3A used 32 designs | higher T lowers recovery |
 
 Fig. 2A does not state which checkpoint, sampling temperature, or number of designs
 produced the 52.4%, so those three are unconstrained choices rather than deviations
@@ -189,6 +188,4 @@ reproduction is not available to anyone outside the authors' lab.
 2. Fig. 2A does not state the checkpoint, sampling temperature, or number of
    designs per backbone, all of which measurably change recovery — the paper's own
    Fig. 2D and Fig. S7B show recovery falling as temperature rises.
-3. The released split files do not match the cluster counts documented in the
-   supplementary Methods (1,554/1,481 shipped versus 1,539/1,464 stated).
 
